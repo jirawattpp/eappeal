@@ -18,79 +18,97 @@ st.set_page_config(
 # Custom CSS for modern minimal pastel design
 st.markdown("""
 <style>
-    .stApp {
-        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-        color: #2c3e50;
+    :root {
+        --g-white: #ffffff;
+        --g-blue: #1e40af;
+        --g-navy: #0b1f4a;
+        --g-red: #dc2626;
+        --g-yellow: #fbbf24;
+        --g-text: #0b1f4a;
     }
-    .stButton > button,
-    .stDownloadButton > button {
-        color: #ffffff !important;
+    .stApp {
+        background: linear-gradient(180deg, #ffffff 0%, #e6f0ff 100%) !important;
+        color: var(--g-text) !important;
+    }
+    html, body, [class*="css"] {
+        color: var(--g-text) !important;
+    }
+    h1, h2, h3, h4, h5, h6 {
+        color: var(--g-navy) !important;
+    }
+    a {
+        color: var(--g-blue) !important;
+    }
+    .stButton > button {
+        background: linear-gradient(90deg, var(--g-blue) 0%, var(--g-navy) 100%) !important;
+        border: 1px solid rgba(11, 31, 74, 0.35) !important;
+        color: var(--g-white) !important;
+        border-radius: 10px !important;
+        font-weight: 600 !important;
+    }
+    .stButton > button:hover {
+        filter: brightness(1.02);
     }
     .stButton > button p,
-    .stButton > button span,
+    .stButton > button span {
+        color: var(--g-white) !important;
+        font-weight: 600 !important;
+    }
+    .stDownloadButton > button {
+        background: linear-gradient(90deg, var(--g-yellow) 0%, #ffd86b 100%) !important;
+        border: 1px solid rgba(11, 31, 74, 0.35) !important;
+        color: var(--g-navy) !important;
+        border-radius: 10px !important;
+        font-weight: 700 !important;
+    }
     .stDownloadButton > button p,
     .stDownloadButton > button span {
-        color: #ffffff !important;
+        color: var(--g-navy) !important;
+        font-weight: 700 !important;
     }
-    .stButton > button:hover,
-    .stDownloadButton > button:hover {
-        color: #ffffff !important;
-        filter: brightness(0.95);
+    div[data-testid="stAlert"] {
+        border-radius: 10px !important;
+        border: 1px solid rgba(11, 31, 74, 0.20) !important;
     }
     div[data-testid="stAlert"],
     div[data-testid="stAlert"] * {
-        color: #1f2937 !important;
+        color: var(--g-navy) !important;
     }
     div[data-testid="stAlert"] a {
-        color: #1d4ed8 !important;
+        color: var(--g-blue) !important;
     }
     div[data-testid="stFileUploader"],
     div[data-testid="stFileUploader"] * {
-        color: #1f2937 !important;
+        color: var(--g-navy) !important;
     }
-    div[data-testid="stFileUploaderDropzone"],
-    div[data-testid="stFileUploaderDropzone"] * {
-        color: #1f2937 !important;
+    div[data-testid="stFileUploader"] {
+        background-color: transparent !important;
+        background-image: none !important;
     }
     div[data-testid="stFileUploaderDropzone"] {
-        background-color: rgba(0, 0, 0, 0.35) !important;
-        border: 1px solid rgba(255, 255, 255, 0.35) !important;
+        background-color: #1e40af !important;
+        background-image: none !important;
+        border: 2px dashed rgba(251, 191, 36, 0.85) !important;
+        border-radius: 12px !important;
+    }
+    div[data-testid="stFileUploaderDropzone"] * {
+        background-color: transparent !important;
+        background-image: none !important;
+        background: transparent !important;
     }
     div[data-testid="stFileUploaderDropzoneInstructions"],
     div[data-testid="stFileUploaderDropzoneInstructions"] * {
-        color: #ffffff !important;
+        color: var(--g-yellow) !important;
     }
-    div[data-testid="stFileUploaderDropzone"] div,
-    div[data-testid="stFileUploaderDropzone"] p,
-    div[data-testid="stFileUploaderDropzone"] small,
-    div[data-testid="stFileUploaderDropzone"] span {
-        color: #ffffff !important;
-    }
-    div[data-testid="stFileUploaderDropzone"] p,
-    div[data-testid="stFileUploaderDropzone"] small,
-    div[data-testid="stFileUploaderDropzone"] span {
-        color: #ffffff !important;
+    div[data-testid="stFileUploader"] button {
+        background: var(--g-red) !important;
+        border: 1px solid rgba(255, 255, 255, 0.25) !important;
+        border-radius: 10px !important;
     }
     div[data-testid="stFileUploader"] button,
     div[data-testid="stFileUploader"] button * {
-        color: #ffffff !important;
-    }
-    .stExpander {
-        background-color: rgba(255, 255, 255, 0.9);
-        border-radius: 10px;
-        padding: 20px;
-        margin: 10px 0;
-        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-    }
-    .stExpander > div > div > div > div > div > div {
-        padding: 0;
-    }
-    .streamlit-expanderHeader {
-        background-color: #667eea;
-        color: white;
-        font-weight: bold;
-        border-radius: 8px 8px 0 0;
-        padding: 10px 15px;
+        color: var(--g-white) !important;
+        font-weight: 700 !important;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -202,6 +220,7 @@ with st.container():
             type=['xlsx', 'xls', 'csv'],
             key=f"appeal_upload_{st.session_state.reset_nonce}"
         )
+        st.caption("Required columns: tran_id")
         
         if uploaded_appeal is not None:
             appeal_df = load_uploaded_file(uploaded_appeal)
@@ -221,6 +240,7 @@ with st.container():
             type=['xlsx', 'xls', 'csv'],
             key=f"hosp_upload1_{st.session_state.reset_nonce}"
         )
+        st.caption("Required columns: tran_id, cid , vstdate")
         
         uploaded_hosp2 = st.file_uploader(
             "Choose hospital file 2 (optional)", 
